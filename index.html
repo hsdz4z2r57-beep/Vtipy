@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Náhodný vtip</title>
+<style>
+    body { 
+        font-family: Arial, sans-serif; 
+        background: #fafafa; 
+        display: flex; 
+        justify-content: center; 
+        align-items: center; 
+        height: 100vh; 
+        padding: 20px;
+        text-align: center;
+    }
+    img { max-width: 300px; }
+</style>
+</head>
+<body>
+<div id="content">Načítavam…</div>
+<script>
+const vtipy = [
+    "Prečo nemá internet priateľku? Lebo má stále slabé pripojenie.",
+    "Čo povie počítač, keď sa unaví? Som vypnutý.",
+    "Najhorší pocit je, keď dáš učiteľke odkaz do Bútľavej vŕby a ona si ho prečíta hneď.",
+    "Keď pošleš spolužiakovi meme a on nepochopí… začínaš spochybňovať evolúciu."
+];
+const obrazky = [
+    "https://i.imgur.com/2e7KXhP.jpeg",
+    "https://i.imgur.com/BfRZ9lx.jpeg",
+    "https://i.imgur.com/J4ZQZQF.jpeg"
+];
+function nahodne() {
+    const jeObrazok = Math.random() < 0.5;
+    if (jeObrazok) {
+        const link = obrazky[Math.floor(Math.random() * obrazky.length)];
+        return `<img src="${link}" alt="meme">`;
+    } else {
+        const vtip = vtipy[Math.floor(Math.random() * vtipy.length)];
+        return `<p style="font-size: 24px;">${vtip}</p>`;
+    }
+}
+document.getElementById("content").innerHTML = nahodne();
+</script>
+</body>
+</html>
